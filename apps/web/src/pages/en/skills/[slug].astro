@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { publishedSkills } from '../../../data/skills';
+
+export function getStaticPaths() {
+  return publishedSkills.map((skill) => ({ params: { slug: skill.slug }, props: { skill } }));
+}
+
+const { skill } = Astro.props;
+---
+<BaseLayout title={`${skill.en.title} — Skill Atlas`} description={skill.en.summary} lang="en" dir="ltr">
+  <main class="shell article-page"><header class="topbar"><a class="wordmark" href="/en/"><span class="mark">SA</span><span>Skill Atlas</span></a><nav><a href="/en/skills/">Catalog</a><a class="lang-link" href={`/ar/skills/${skill.slug}/`}>عربي</a></nav></header>
+    <article><div class="article-kicker"><span class="source-tag">{skill.source}</span><span>Published · Verified {skill.verifiedAt}</span><span class="confidence-pill">Confidence {Math.round(skill.confidence * 100)}%</span></div><h1>{skill.en.title}</h1><p class="article-dek">{skill.en.summary}</p><div class="article-layout"><div class="article-body"><p>{skill.en.body}</p><h2>What do we verify?</h2><p>We compare the explanation with its source and preserve the source version and date before a paragraph enters the published layer. Translation is derived from the original, never a replacement for it.</p><h2>Scope and limits</h2><p>This page represents the current published version. When the source changes, a new version is created without erasing historical evidence.</p></div><aside class="provenance"><p class="eyebrow">Provenance map</p><dl><div><dt>Source</dt><dd>{skill.source}</dd></div><div><dt>Link</dt><dd><a href={skill.sourceUrl}>{skill.sourceUrl.replace('https://', '')} ↗</a></dd></div><div><dt>Language</dt><dd>English · en</dd></div><div><dt>Status</dt><dd class="verified">VERIFIED</dd></div></dl></aside></div></article>
+  </main>
+</BaseLayout>

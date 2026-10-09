@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { publishedSkills } from '../../../data/skills';
+
+export function getStaticPaths() {
+  return publishedSkills.map((skill) => ({ params: { slug: skill.slug }, props: { skill } }));
+}
+
+const { skill } = Astro.props;
+---
+<BaseLayout title={`${skill.ar.title} — Skill Atlas`} description={skill.ar.summary} lang="ar" dir="rtl">
+  <main class="shell article-page"><header class="topbar"><a class="wordmark" href="/ar/"><span class="mark">SA</span><span>Skill Atlas</span></a><nav><a href="/ar/skills/">الفهرس</a><a class="lang-link" href={`/en/skills/${skill.slug}/`}>EN</a></nav></header>
+    <article><div class="article-kicker"><span class="source-tag">{skill.source}</span><span>منشور · تحقق {skill.verifiedAt}</span><span class="confidence-pill">ثقة {Math.round(skill.confidence * 100)}%</span></div><h1>{skill.ar.title}</h1><p class="article-dek">{skill.ar.summary}</p><div class="article-layout"><div class="article-body"><p>{skill.ar.body}</p><h2>ما الذي نتحقق منه؟</h2><p>نقارن الوصف مع مصدره ونحتفظ بنسخة المصدر وتاريخها قبل أن تنتقل الفقرة إلى طبقة النشر. الترجمة هنا مشتقة من الأصل وليست بديلًا عنه.</p><h2>حدود الاستخدام</h2><p>هذه الصفحة تمثل النسخة المنشورة الحالية. عند تغير المصدر، تُنشأ نسخة جديدة ولا يُمحى الأثر التاريخي.</p></div><aside class="provenance"><p class="eyebrow">خريطة الأصل</p><dl><div><dt>المصدر</dt><dd>{skill.source}</dd></div><div><dt>الرابط</dt><dd><a href={skill.sourceUrl}>{skill.sourceUrl.replace('https://', '')} ↗</a></dd></div><div><dt>اللغة</dt><dd>العربية · ar</dd></div><div><dt>الحالة</dt><dd class="verified">VERIFIED</dd></div></dl></aside></div></article>
+  </main>
+</BaseLayout>

@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { publishedSkills } from '../../../data/skills';
+---
+<BaseLayout title="المهارات — Skill Atlas" description="فهرس المهارات المنشورة والمتحقق منها باللغة العربية." lang="ar" dir="rtl">
+  <main class="shell catalog-page">
+    <header class="topbar"><a class="wordmark" href="/ar/"><span class="mark">SA</span><span>Skill Atlas</span></a><nav><a href="/ar/">الرئيسية</a><a class="lang-link" href="/en/skills/">EN</a></nav></header>
+    <section class="catalog-hero"><p class="eyebrow">الفهرس المنشور · v0.1</p><h1>مهارات يمكن <em>تتبعها.</em></h1><p>كل بطاقة هنا تمثل نسخة منشورة من طبقة `published`، مع المصدر وتاريخ التحقق ودرجة الثقة.</p></section>
+    <section class="catalog-grid">{publishedSkills.map((skill) => <a class="catalog-card" href={`/ar/skills/${skill.slug}/`}><div class="skill-meta"><span class="source-tag">{skill.source}</span><span>تحقق · {skill.verifiedAt}</span></div><h2>{skill.ar.title}</h2><p>{skill.ar.summary}</p><div class="card-foot"><span>{skill.ar.tags.join(' · ')}</span><strong>{Math.round(skill.confidence * 100)}%</strong></div></a>)}</section>
+  </main>
+</BaseLayout>

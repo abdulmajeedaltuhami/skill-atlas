@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { publishedSkills } from '../../../data/skills';
+---
+<BaseLayout title="Skills — Skill Atlas" description="A catalog of published, verified skills." lang="en" dir="ltr">
+  <main class="shell catalog-page">
+    <header class="topbar"><a class="wordmark" href="/en/"><span class="mark">SA</span><span>Skill Atlas</span></a><nav><a href="/en/">Home</a><a class="lang-link" href="/ar/skills/">عربي</a></nav></header>
+    <section class="catalog-hero"><p class="eyebrow">Published catalog · v0.1</p><h1>Skills you can <em>trace.</em></h1><p>Each card is a published version from the `published` layer, with its source, verification date, and confidence score.</p></section>
+    <section class="catalog-grid">{publishedSkills.map((skill) => <a class="catalog-card" href={`/en/skills/${skill.slug}/`}><div class="skill-meta"><span class="source-tag">{skill.source}</span><span>Verified · {skill.verifiedAt}</span></div><h2>{skill.en.title}</h2><p>{skill.en.summary}</p><div class="card-foot"><span>{skill.en.tags.join(' · ')}</span><strong>{Math.round(skill.confidence * 100)}%</strong></div></a>)}</section>
+  </main>
+</BaseLayout>
