@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const featured = [
+  { source: 'Manus', title: 'software-architect-protocol', note: 'هندسة البرامج من الفكرة إلى نظام قابل للتشغيل', score: '98%' },
+  { source: 'GitHub', title: 'hybrid-search-implementation', note: 'دمج البحث النصي والدلالي لرفع الاسترجاع', score: '94%' },
+  { source: 'Cloud', title: 'workers-best-practices', note: 'ممارسات تشغيل Workers في الإنتاج', score: '91%' }
+];
+---
+<BaseLayout title="Skill Atlas — أطلس المهارات" description="مرجع ثنائي اللغة للمهارات الموثوقة، مع مصدر كل معلومة ودرجة الثقة." lang="ar" dir="rtl">
+  <main class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="/ar/" aria-label="العودة إلى الصفحة الرئيسية"><span class="mark">SA</span><span>Skill Atlas</span></a>
+      <nav aria-label="التنقل الرئيسي">
+        <a href="#catalog">الفهرس</a>
+        <a href="#method">المنهجية</a>
+        <a href="#assistant">المساعد</a>
+        <a class="lang-link" href="/en/">EN</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> مرجع مفتوح، ثنائي اللغة، قائم على الدليل</p>
+        <h1>لا تكتفِ بالعثور على المهارة.<br /><em>افهم مصدرها.</em></h1>
+        <p class="lede">Skill Atlas يحول المهارات المتناثرة إلى معرفة قابلة للبحث والمقارنة والترجمة — مع أثر واضح لكل ادعاء، وتاريخ تحقق لا يختبئ خلف العناوين.</p>
+        <div class="hero-actions"><a class="button primary" href="#catalog">استكشف الفهرس <span>←</span></a><a class="text-link" href="#method">كيف نتحقق؟ <span>↗</span></a></div>
+      </div>
+      <div class="signal-card" aria-label="ملخص حالة المنصة">
+        <div class="signal-head"><span>إشارة الثقة</span><strong>LIVE / v0.1</strong></div>
+        <div class="signal-ring"><span>94</span><small>/100</small></div>
+        <p>متوسط جودة المصادر<br /><b>بعد المقارنة والتحقق</b></p>
+        <div class="mini-bars"><i style="height:42%"></i><i style="height:64%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:91%"></i><i style="height:70%"></i><i style="height:96%"></i></div>
+        <div class="signal-foot"><span>مصادر موثوقة</span><span>↗ 12.4%</span></div>
+      </div>
+    </section>
+
+    <section class="search-panel" aria-label="البحث في الفهرس">
+      <div class="search-label"><span class="search-icon">⌕</span><span>ابحث في المعرفة</span><kbd>⌘ K</kbd></div>
+      <input aria-label="اكتب اسم مهارة أو سؤالاً" placeholder="اكتب اسم مهارة أو سؤالاً..." />
+      <span class="search-hint">بحث هجين: مصطلح + معنى</span>
+    </section>
+
+    <section id="catalog" class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">مختارات المحرر</p><h2>من الفهرس هذا الأسبوع</h2></div><a class="text-link" href="#catalog">عرض كل المهارات <span>←</span></a></div>
+      <div class="skill-list">
+        {featured.map((skill, index) => <article class="skill-row"><span class="row-number">0{index + 1}</span><div class="skill-main"><div class="skill-meta"><span class="source-tag">{skill.source}</span><span>آخر تحقق · منذ 3 أيام</span></div><h3>{skill.title}</h3><p>{skill.note}</p></div><div class="confidence"><span>ثقة</span><strong>{skill.score}</strong><div class="confidence-track"><i style={`width:${skill.score}`}></i></div></div><span class="arrow">↗</span></article>)}
+      </div>
+    </section>
+
+    <section id="method" class="method-block">
+      <div><p class="eyebrow">المنهجية</p><h2>المصدر أولاً.<br /><span>ثم التفسير.</span></h2></div>
+      <div class="method-copy"><p>كل صفحة هنا تحمل خريطة أصلها: ما الذي وجدناه، ما الذي قارنّاه، وما الذي بقي غير مؤكد. لا نخلط الترجمة بالأصل ولا نسمح لذكاء اصطناعي أن يخفي فجوة في الدليل.</p><a class="text-link" href="#assistant">اقرأ عن طبقات البيانات <span>↗</span></a></div>
+    </section>
+
+    <section id="assistant" class="assistant-block">
+      <div class="assistant-intro"><span class="assistant-orb">✦</span><p class="eyebrow">مساعد قائم على الاسترجاع</p><h2>اسأل بلغتك.<br /><em>سنريك الدليل.</em></h2><p>إجابات عربية وإنجليزية من المحتوى المنشور فقط، مع روابط المصدر وتاريخ التحقق.</p></div>
+      <div class="chat-preview"><div class="chat-top"><span class="live-dot"></span> Atlas Assistant <span class="chat-state">grounded mode</span></div><div class="message user-message">ما الفرق بين البحث الهجين والبحث الدلالي؟</div><div class="message bot-message"><span class="bot-avatar">SA</span><div><p>البحث الهجين يجمع دقة الكلمات المفتاحية مع مرونة المعنى الدلالي. في Skill Atlas ندمجهما ثم نعيد ترتيب النتائج عبر RRF.</p><div class="citation">↗ المصدر: hybrid-search-implementation · تحقق 08 Oct 2026</div></div></div><div class="chat-input">اكتب سؤالاً عن مهارة... <span>↑</span></div></div>
+    </section>
+
+    <footer><span>Skill Atlas <b>·</b> معرفة يمكن تتبعها</span><span>Manus · Cloud · GitHub · GitLab · Codeberg</span><a href="/en/">Switch to English ↗</a></footer>
+  </main>
+</BaseLayout>

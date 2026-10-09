@@ -1,0 +1,30 @@
+{
+  "name": "skill-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bilingual, evidence-first catalog of Manus, Cloud, GitHub, GitLab and Codeberg skills.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0 --port 3000",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0 --port 3000",
+    "check": "astro check",
+    "typecheck": "tsc --noEmit",
+    "lint": "prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "echo 'E2E suite is planned for the web slice'",
+    "ingest": "node scripts/ingest.mjs",
+    "reindex": "node scripts/reindex.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "0.9.10",
+    "astro": "7.3.7",
+    "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2",
+    "vitest": "5.0.3"
+  }
+}
