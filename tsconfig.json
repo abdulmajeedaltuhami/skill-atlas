@@ -2,11 +2,13 @@
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
     "ignoreDeprecations": "6.0",
+    "types": ["node"],
     "allowJs": true,
     "checkJs": true,
     "baseUrl": ".",
     "paths": {
-      "@domain/*": ["packages/domain/src/*"]
+      "@domain/*": ["packages/domain/src/*"],
+      "@sources/*": ["packages/sources/src/*"]
     }
   },
   "include": [".astro/types.d.ts", "**/*"],
