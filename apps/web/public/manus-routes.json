@@ -5,7 +5,9 @@
     { "path": "/en/", "title": "Skill Atlas — English" },
     { "path": "/ar/skills/", "title": "المهارات" },
     { "path": "/ar/skills/:slug", "title": "مهارة" },
+    { "path": "/ar/search/", "title": "البحث" },
     { "path": "/en/skills/", "title": "Skills" },
-    { "path": "/en/skills/:slug", "title": "Skill" }
+    { "path": "/en/skills/:slug", "title": "Skill" },
+    { "path": "/en/search/", "title": "Search" }
   ]
 }

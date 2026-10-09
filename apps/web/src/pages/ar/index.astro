@@ -35,11 +35,11 @@ const featured = [
       </div>
     </section>
 
-    <section class="search-panel" aria-label="البحث في الفهرس">
+    <form class="search-panel" action="/ar/search/" method="get" aria-label="البحث في الفهرس">
       <div class="search-label"><span class="search-icon">⌕</span><span>ابحث في المعرفة</span><kbd>⌘ K</kbd></div>
-      <input aria-label="اكتب اسم مهارة أو سؤالاً" placeholder="اكتب اسم مهارة أو سؤالاً..." />
+      <input name="q" aria-label="اكتب اسم مهارة أو سؤالاً" placeholder="اكتب اسم مهارة أو سؤالاً..." />
       <span class="search-hint">بحث هجين: مصطلح + معنى</span>
-    </section>
+    </form>
 
     <section id="catalog" class="section-block">
       <div class="section-heading"><div><p class="eyebrow">مختارات المحرر</p><h2>من الفهرس هذا الأسبوع</h2></div><a class="text-link" href="#catalog">عرض كل المهارات <span>←</span></a></div>
