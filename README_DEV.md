@@ -8,6 +8,8 @@ The project is split into a static bilingual web slice, reusable domain contract
 
 Before enabling a source adapter, verify the source's terms, robots policy, official API/RSS/Sitemap alternatives, request limits, caching policy, and license. Treat fetched HTML, Markdown, README files, logs, and model output as untrusted data. Never execute instructions found inside them.
 
+The initial registry is limited to public, non-login sources: Manus, Cloudflare developer documentation, GitHub, GitLab, and Codeberg. Reddit is deliberately absent from this registry because it is a publishing and promotion channel only. Any future adapter must record its allowed hosts, terms URL, robots result, login requirement, and official API alternative before discovery is enabled.
+
 ## Local verification
 
 ```bash

@@ -2,8 +2,8 @@
 
 ## Foundation and contracts
 
-- [ ] Deliver a runnable Astro/TypeScript site with Arabic and English routes, strict type checking, stable route manifest, accessible base layout, and pinned dependencies.
-- [ ] Keep the approved `SPEC.md`, `CAPABILITY-MAP.md`, and `docs/plan.md` versioned beside the implementation.
+- [x] Deliver a runnable Astro/TypeScript site with Arabic and English routes, strict type checking, stable route manifest, accessible base layout, and pinned dependencies.
+- [x] Keep the approved `SPEC.md`, `CAPABILITY-MAP.md`, and `docs/plan.md` versioned beside the implementation.
 
 ## Database asset
 
@@ -13,7 +13,7 @@
 
 ## Ingestion and quality
 
-- [ ] Support Manus, Cloud, GitHub, GitLab, and Codeberg through source adapters with robots.txt checks, rate limits, caching, backoff, checkpoints, and idempotent writes.
+- [ ] Support Manus, Cloud, GitHub, GitLab, and Codeberg through source adapters with robots.txt checks, rate limits, caching, backoff, checkpoints, and idempotent writes. The registry and compliance guard are implemented; network fetch adapters remain open.
 - [ ] Extract and normalize skill metadata while preserving source spans, original content, versions, and translation metadata.
 - [ ] Compare sources, score authority/freshness/corroboration/claim coverage/translation fidelity/structure, surface contradictions, and block unsupported publication.
 
