@@ -807,3 +807,29 @@ body {
 .answer-panel a {
   color: var(--mint);
 }
+
+.ask-page,
+.search-page {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.ask-hero,
+.search-hero,
+.answer-panel,
+.results {
+  width: 100%;
+  min-width: 0;
+}
+.ask-hero h1,
+.search-hero h1 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.ask-form,
+.search-form {
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+}
