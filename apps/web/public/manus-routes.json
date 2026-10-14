@@ -6,8 +6,10 @@
     { "path": "/ar/skills/", "title": "المهارات" },
     { "path": "/ar/skills/:slug", "title": "مهارة" },
     { "path": "/ar/search/", "title": "البحث" },
+    { "path": "/ar/ask/", "title": "المساعد" },
     { "path": "/en/skills/", "title": "Skills" },
     { "path": "/en/skills/:slug", "title": "Skill" },
-    { "path": "/en/search/", "title": "Search" }
+    { "path": "/en/search/", "title": "Search" },
+    { "path": "/en/ask/", "title": "Assistant" }
   ]
 }

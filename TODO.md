@@ -21,7 +21,7 @@
 
 - [ ] Publish bilingual SEO pages only after quality, evidence, translation, and SEO gates pass; include canonical, hreflang, Open Graph, JSON-LD, sitemap, RSS, and provenance.
 - [ ] Provide hybrid keyword/vector search with RRF and language/source/version metadata.
-- [ ] Provide grounded RAG answers from published content only, with citations and safe refusal when evidence is insufficient.
+- [ ] Provide grounded RAG answers from published content only, with citations and safe refusal when evidence is insufficient. The published-only answer core and bilingual assistant routes are implemented; database-backed vector retrieval, telemetry, and Telegram reuse remain open.
 
 ## Channels
 

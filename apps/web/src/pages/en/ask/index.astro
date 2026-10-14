@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { publishedSkills } from '../../../data/skills';
+const documents = publishedSkills.map((skill) => ({ id: skill.slug, title: skill.en.title, summary: skill.en.summary, body: skill.en.body, source: skill.source, verifiedAt: skill.verifiedAt, confidence: skill.confidence }));
+const serializedDocuments = JSON.stringify(documents).replace(/</g, '\\u003c');
+---
+<BaseLayout title="Assistant — Skill Atlas" description="An assistant that answers from published content with citations." lang="en" dir="ltr">
+  <main class="shell ask-page"><header class="topbar"><a class="wordmark" href="/en/"><span class="mark">SA</span><span>Skill Atlas</span></a><nav><a href="/en/skills/">Catalog</a><a class="lang-link" href="/ar/ask/">عربي</a></nav></header><section class="ask-hero"><p class="eyebrow">grounded mode · published only</p><h1>Ask, and see the <em>evidence.</em></h1><form class="ask-form"><input id="question" placeholder="What do you want to know?" aria-label="Question" /><button type="submit">Ask ↗</button></form><p class="search-note">The assistant answers from published content only. When evidence is insufficient, it says so instead of guessing.</p></section><section id="answer" class="answer-panel" aria-live="polite"></section></main>
+</BaseLayout>
+<script type="application/json" id="published-data" set:html={serializedDocuments}></script>
+<script>
+  interface Doc { id: string; title: string; summary: string; body: string; source: string; verifiedAt: string; confidence: number }
+  const form = document.querySelector<HTMLFormElement>('.ask-form'); const input = document.querySelector<HTMLInputElement>('#question'); const answer = document.querySelector<HTMLElement>('#answer'); const data = JSON.parse(document.querySelector<HTMLScriptElement>('#published-data')?.textContent ?? '[]') as Doc[];
+  if (!form || !input || !answer) throw new Error('Assistant UI failed to initialize.');
+  const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[character] ?? character);
+  const render = (question: string) => { const words = question.toLocaleLowerCase().split(/\s+/).filter((word: string) => word.length > 1); const match = data.find((doc: Doc) => words.some((word: string) => `${doc.title} ${doc.summary} ${doc.body}`.toLocaleLowerCase().includes(word))); answer.innerHTML = match ? `<div class="answer-status">VERIFIED · ${Math.round(match.confidence * 100)}%</div><p>${escapeHtml(match.summary)} ${escapeHtml(match.body)}</p><div class="citation">↗ ${escapeHtml(match.source)} · verified ${escapeHtml(match.verifiedAt)} · <a href="/en/skills/${encodeURIComponent(match.id)}/">View source page</a></div>` : '<div class="answer-status">INSUFFICIENT EVIDENCE</div><p>I do not have enough published evidence to answer confidently. Try a specific skill name or browse the catalog.</p>'; };
+  form.addEventListener('submit', (event: SubmitEvent) => { event.preventDefault(); render(input.value); });
+</script>
