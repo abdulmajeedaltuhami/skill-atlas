@@ -6,9 +6,23 @@ interface Props {
   description: string;
   lang?: 'ar' | 'en';
   dir?: 'rtl' | 'ltr';
+  type?: 'website' | 'article';
 }
 
-const { title, description, lang = 'ar', dir = lang === 'ar' ? 'rtl' : 'ltr' } = Astro.props;
+const { title, description, lang = 'ar', dir = lang === 'ar' ? 'rtl' : 'ltr', type = 'website' } = Astro.props;
+const siteUrl = import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/, '');
+const path = Astro.url.pathname;
+const alternatePath = path.startsWith('/ar/') ? path.replace('/ar/', '/en/') : path.startsWith('/en/') ? path.replace('/en/', '/ar/') : path;
+const canonicalUrl = siteUrl ? `${siteUrl}${path}` : undefined;
+const alternateUrl = siteUrl ? `${siteUrl}${alternatePath}` : undefined;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': type === 'article' ? 'Article' : 'WebPage',
+  name: title,
+  description,
+  inLanguage: lang,
+  ...(canonicalUrl ? { url: canonicalUrl } : {})
+};
 ---
 <!doctype html>
 <html lang={lang} dir={dir}>
@@ -16,9 +30,21 @@ const { title, description, lang = 'ar', dir = lang === 'ar' ? 'rtl' : 'ltr' } =
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="theme-color" content="#0b1220" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Skill Atlas" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {alternateUrl && <link rel="alternate" hreflang={lang === 'ar' ? 'en' : 'ar'} href={alternateUrl} />}
+    {canonicalUrl && <link rel="alternate" hreflang="x-default" href={canonicalUrl} />}
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M18 40V22h8l6 9 6-9h8v18h-7V32l-7 10-7-10v8z' fill='%238ee7c5'/%3E%3C/svg%3E" />
     <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>
   <body>
     <slot />
