@@ -3,7 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { publishedSkills } from '../../../data/skills';
 const skills = publishedSkills.map((skill) => ({ slug: skill.slug, title: skill.en.title, summary: skill.en.summary, body: skill.en.body, source: skill.source, confidence: skill.confidence }));
 ---
-<BaseLayout title="Search — Skill Atlas" description="Search published, verified skill content." lang="en" dir="ltr">
+<BaseLayout title="Search — Skill Atlas" description="Search published, verified skill content." lang="en" dir="ltr" indexable={false}>
   <main class="shell search-page"><header class="topbar"><a class="wordmark" href="/en/"><span class="mark">SA</span><span>Skill Atlas</span></a><nav><a href="/en/skills/">Catalog</a><a class="lang-link" href="/ar/search/">عربي</a></nav></header><section class="search-hero"><p class="eyebrow">Published search · keyword layer</p><h1>Search the <em>knowledge.</em></h1><form class="search-form" role="search"><input id="query" name="q" autofocus placeholder="Skill name or question..." aria-label="Skill name or question" /><button type="submit">Search ↗</button></form><p class="search-note">This slice uses the keyword layer only. Vector retrieval and database-backed RRF will arrive in the next slice.</p></section><section id="results" class="results" aria-live="polite"></section></main>
 </BaseLayout>
 <script type="application/json" id="skill-data" set:html={JSON.stringify(skills)}></script>

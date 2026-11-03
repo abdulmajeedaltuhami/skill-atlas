@@ -4,7 +4,7 @@ import { publishedSkills } from '../../../data/skills';
 const documents = publishedSkills.map((skill) => ({ id: skill.slug, title: skill.en.title, summary: skill.en.summary, body: skill.en.body, source: skill.source, verifiedAt: skill.verifiedAt, confidence: skill.confidence }));
 const serializedDocuments = JSON.stringify(documents).replace(/</g, '\\u003c');
 ---
-<BaseLayout title="Assistant — Skill Atlas" description="An assistant that answers from published content with citations." lang="en" dir="ltr">
+<BaseLayout title="Assistant — Skill Atlas" description="An assistant that answers from published content with citations." lang="en" dir="ltr" indexable={false}>
   <main class="shell ask-page"><header class="topbar"><a class="wordmark" href="/en/"><span class="mark">SA</span><span>Skill Atlas</span></a><nav><a href="/en/skills/">Catalog</a><a class="lang-link" href="/ar/ask/">عربي</a></nav></header><section class="ask-hero"><p class="eyebrow">grounded mode · published only</p><h1>Ask, and see the <em>evidence.</em></h1><form class="ask-form"><input id="question" placeholder="What do you want to know?" aria-label="Question" /><button type="submit">Ask ↗</button></form><p class="search-note">The assistant answers from published content only. When evidence is insufficient, it says so instead of guessing.</p></section><section id="answer" class="answer-panel" aria-live="polite"></section></main>
 </BaseLayout>
 <script type="application/json" id="published-data" set:html={serializedDocuments}></script>

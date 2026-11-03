@@ -21,4 +21,8 @@ npm run build
 npm audit --audit-level=high
 ```
 
+## SEO publication boundary
+
+Absolute canonical URLs and sitemap entries require `PUBLIC_SITE_URL` to be set to the real public origin. The `seo:generate` job intentionally skips output when the variable is absent instead of inventing a preview or repository URL. Search and assistant utility routes are marked `noindex,follow`; published catalog and detail routes remain indexable.
+
 The first ingestion and reindex commands are dry-run entry points. They do not fetch external content or index raw/quality-layer data.

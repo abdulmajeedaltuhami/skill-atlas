@@ -4,7 +4,7 @@ import { publishedSkills } from '../../../data/skills';
 const documents = publishedSkills.map((skill) => ({ id: skill.slug, title: skill.ar.title, summary: skill.ar.summary, body: skill.ar.body, source: skill.source, verifiedAt: skill.verifiedAt, confidence: skill.confidence }));
 const serializedDocuments = JSON.stringify(documents).replace(/</g, '\\u003c');
 ---
-<BaseLayout title="المساعد — Skill Atlas" description="مساعد يجيب من المحتوى المنشور مع الاستشهادات." lang="ar" dir="rtl">
+<BaseLayout title="المساعد — Skill Atlas" description="مساعد يجيب من المحتوى المنشور مع الاستشهادات." lang="ar" dir="rtl" indexable={false}>
   <main class="shell ask-page"><header class="topbar"><a class="wordmark" href="/ar/"><span class="mark">SA</span><span>Skill Atlas</span></a><nav><a href="/ar/skills/">الفهرس</a><a class="lang-link" href="/en/ask/">EN</a></nav></header><section class="ask-hero"><p class="eyebrow">grounded mode · published only</p><h1>اسأل، وسنريك <em>الدليل.</em></h1><form class="ask-form"><input id="question" placeholder="ما الذي تريد معرفته؟" aria-label="سؤال" /><button type="submit">اسأل ↗</button></form><p class="search-note">يجيب المساعد من المحتوى المنشور فقط. عند عدم كفاية الدليل، يصرّح بذلك بدل التخمين.</p></section><section id="answer" class="answer-panel" aria-live="polite"></section></main>
 </BaseLayout>
 <script type="application/json" id="published-data" set:html={serializedDocuments}></script>
